@@ -1,0 +1,132 @@
+version: '3'
+
+vars:
+  DB_COMPOSE: docker-compose.db.yml
+  API_COMPOSE: docker-compose.yml
+
+tasks:
+  # Database tasks
+  db:up:
+    desc: Start PostgreSQL database
+    cmds:
+      - docker compose -f {{.DB_COMPOSE}} up -d
+    silent: false
+
+  db:down:
+    desc: Stop PostgreSQL database
+    cmds:
+      - docker compose -f {{.DB_COMPOSE}} down
+
+  db:reset:
+    desc: Stop PostgreSQL and remove all data
+    cmds:
+      - docker compose -f {{.DB_COMPOSE}} down -v
+
+  db:logs:
+    desc: View PostgreSQL logs
+    cmds:
+      - docker compose -f {{.DB_COMPOSE}} logs -f
+
+  # API tasks
+  api:up:
+    desc: Start API service (Docker)
+    cmds:
+      - docker compose -f {{.API_COMPOSE}} up -d
+
+  api:build:
+    desc: Build and start API service
+    cmds:
+      - docker compose -f {{.API_COMPOSE}} up -d --build
+
+  api:down:
+    desc: Stop API service
+    cmds:
+      - docker compose -f {{.API_COMPOSE}} down
+    ignore_error: true
+
+  api:logs:
+    desc: View API logs
+    cmds:
+      - docker compose -f {{.API_COMPOSE}} logs -f
+
+  api:run:
+    desc: Run API locally (connect to Docker PostgreSQL)
+    env:
+      DB_HOST: localhost
+      DB_PORT: "5433"
+      DB_USER: lightkid
+      DB_PASSWORD: lightkid123
+      DB_NAME: lightkid
+    cmds:
+      - go run src/cmd/api/main.go
+
+  # Combined tasks
+  up:
+    desc: Start all services (DB + API in Docker)
+    cmds:
+      - task: db:up
+      - sleep 3
+      - task: api:up
+
+  down:
+    desc: Stop all services
+    cmds:
+      - task: api:down
+      - task: db:down
+
+  build:
+    desc: Build and start all services
+    cmds:
+      - task: db:up
+      - sleep 3
+      - task: api:build
+
+  logs:
+    desc: View all logs (DB + API)
+    cmds:
+      - docker logs -f lightkid-postgres lightkid-api
+
+  reset:
+    desc: Stop all services and remove data
+    cmds:
+      - task: api:down
+      - task: db:reset
+
+  status:
+    desc: Show status of all containers
+    cmds:
+      - docker ps --filter "name=lightkid" --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
+
+  # Development mode
+  dev:
+    desc: Start DB in Docker + Run API locally
+    deps: [kill]
+    cmds:
+      - task: db:up
+      - task: db:wait
+      - task: api:run
+
+  db:wait:
+    desc: Wait for PostgreSQL to be ready
+    cmds:
+      - |
+        echo "Waiting for PostgreSQL..."
+        until docker exec lightkid-postgres pg_isready -U lightkid -d lightkid 2>/dev/null; do
+          sleep 1
+        done
+        echo "PostgreSQL is ready!"
+    silent: true
+
+  kill:
+    desc: Kill process on port 3000
+    cmds:
+      - lsof -ti:3000 | xargs kill -9 2>/dev/null || true
+    silent: true
+
+  clean:
+    desc: Stop everything and clean up
+    cmds:
+      - task: kill
+      - task: api:down
+      - task: db:reset
+      - docker network prune -f 2>/dev/null || true

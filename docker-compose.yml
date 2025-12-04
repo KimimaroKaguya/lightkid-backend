@@ -1,27 +1,4 @@
 services:
-  postgres:
-    image: postgres:16-alpine
-    container_name: lightkid-postgres
-    restart: unless-stopped
-    environment:
-      POSTGRES_USER: ${POSTGRES_USER:-lightkid}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lightkid123}
-      POSTGRES_DB: ${POSTGRES_DB:-lightkid}
-    ports:
-      - "5432:5432"
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-      - ./migrations:/docker-entrypoint-initdb.d:ro
-    healthcheck:
-      test:
-        [
-          "CMD-SHELL",
-          "pg_isready -U ${POSTGRES_USER:-lightkid} -d ${POSTGRES_DB:-lightkid}",
-        ]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-
   api:
     build:
       context: .
@@ -29,17 +6,13 @@ services:
     container_name: lightkid-api
     restart: unless-stopped
     environment:
-      DB_HOST: postgres
-      DB_PORT: 5432
-      DB_USER: ${POSTGRES_USER:-lightkid}
-      DB_PASSWORD: ${POSTGRES_PASSWORD:-lightkid123}
-      DB_NAME: ${POSTGRES_DB:-lightkid}
+      DB_HOST: ${DB_HOST:-host.docker.internal}
+      DB_PORT: ${DB_PORT:-5432}
+      DB_USER: ${DB_USER:-lightkid}
+      DB_PASSWORD: ${DB_PASSWORD:-lightkid123}
+      DB_NAME: ${DB_NAME:-lightkid}
       JWT_SECRET: ${JWT_SECRET:-lightkid-secret-key-2024}
     ports:
       - "8080:3000"
-    depends_on:
-      postgres:
-        condition: service_healthy
-
-volumes:
-  postgres_data:
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
