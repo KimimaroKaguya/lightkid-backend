@@ -36,7 +36,7 @@ services:
       DB_NAME: ${POSTGRES_DB:-lightkid}
       JWT_SECRET: ${JWT_SECRET:-lightkid-secret-key-2024}
     ports:
-      - "8080:8080"
+      - "8080:3000"
     depends_on:
       postgres:
         condition: service_healthy
