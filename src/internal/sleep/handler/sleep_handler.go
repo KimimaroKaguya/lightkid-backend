@@ -2,7 +2,7 @@ package handler
 
 import (
 	"github.com/gofiber/fiber/v2"
-	"github.com/suthep/lightkid-api/src/usecase"
+	"github.com/kimimarokaguya/lightkid-api/src/usecase"
 )
 
 type SleepHandler struct {

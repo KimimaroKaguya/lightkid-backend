@@ -5,7 +5,7 @@ import (
 	"log"
 	"os"
 
-	"github.com/suthep/lightkid-api/src/entity"
+	"github.com/kimimarokaguya/lightkid-api/src/entity"
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
 	"gorm.io/gorm/logger"

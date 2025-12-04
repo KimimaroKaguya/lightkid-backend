@@ -1,6 +1,6 @@
 package usecase
 
-import "github.com/suthep/lightkid-api/src/entity"
+import "github.com/kimimarokaguya/lightkid-api/src/entity"
 
 type AuthUsecase interface {
 	Register(email, password string) (*entity.User, error)

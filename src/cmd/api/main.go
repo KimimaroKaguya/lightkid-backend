@@ -2,13 +2,16 @@ package main
 
 import (
 	"log"
+	"os"
+	"os/signal"
+	"syscall"
 
 	"github.com/gofiber/fiber/v2"
 	"github.com/gofiber/fiber/v2/middleware/cors"
 	"github.com/gofiber/fiber/v2/middleware/logger"
 	"github.com/joho/godotenv"
-	"github.com/suthep/lightkid-api/src/infra/postgres"
-	"github.com/suthep/lightkid-api/src/routers"
+	"github.com/kimimarokaguya/lightkid-api/src/infra/postgres"
+	"github.com/kimimarokaguya/lightkid-api/src/routers"
 )
 
 func main() {
@@ -27,6 +30,35 @@ func main() {
 	// Routes
 	routers.SetupRoutes(app)
 
-	// Start server
-	log.Fatal(app.Listen(":3000"))
+	// Graceful Shutdown
+	c := make(chan os.Signal, 1)
+	signal.Notify(c, os.Interrupt, syscall.SIGTERM)
+
+	go func() {
+		if err := app.Listen(":3000"); err != nil {
+			log.Panic(err)
+		}
+	}()
+
+	log.Println("Server started on port 3000")
+	<-c // Wait for signal
+	log.Println("Shutting down server...")
+
+	if err := app.Shutdown(); err != nil {
+		log.Printf("Server forced to shutdown: %v", err)
+	}
+
+	// Close database connection
+	sqlDB, err := postgres.DB.DB()
+	if err != nil {
+		log.Printf("Error getting sql.DB: %v", err)
+	} else {
+		if err := sqlDB.Close(); err != nil {
+			log.Printf("Error closing database connection: %v", err)
+		} else {
+			log.Println("Database connection closed")
+		}
+	}
+
+	log.Println("Server exited")
 }

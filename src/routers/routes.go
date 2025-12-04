@@ -2,23 +2,24 @@ package routers
 
 import (
 	"github.com/gofiber/fiber/v2"
-	"github.com/suthep/lightkid-api/src/internal/activity/handler"
-	activityService "github.com/suthep/lightkid-api/src/internal/activity/service"
-	authHandler "github.com/suthep/lightkid-api/src/internal/auth/handler"
-	authService "github.com/suthep/lightkid-api/src/internal/auth/service"
-	childHandler "github.com/suthep/lightkid-api/src/internal/children/handler"
-	childService "github.com/suthep/lightkid-api/src/internal/children/service"
-	dashboardHandler "github.com/suthep/lightkid-api/src/internal/dashboard/handler"
-	dashboardService "github.com/suthep/lightkid-api/src/internal/dashboard/service"
-	growthHandler "github.com/suthep/lightkid-api/src/internal/growth/handler"
-	growthService "github.com/suthep/lightkid-api/src/internal/growth/service"
-	milestoneHandler "github.com/suthep/lightkid-api/src/internal/milestone/handler"
-	milestoneService "github.com/suthep/lightkid-api/src/internal/milestone/service"
-	reportHandler "github.com/suthep/lightkid-api/src/internal/report/handler"
-	reportService "github.com/suthep/lightkid-api/src/internal/report/service"
-	sleepHandler "github.com/suthep/lightkid-api/src/internal/sleep/handler"
-	sleepService "github.com/suthep/lightkid-api/src/internal/sleep/service"
-	"github.com/suthep/lightkid-api/src/pkg/middleware"
+	"github.com/kimimarokaguya/lightkid-api/src/internal/activity/handler"
+	activityService "github.com/kimimarokaguya/lightkid-api/src/internal/activity/service"
+	authHandler "github.com/kimimarokaguya/lightkid-api/src/internal/auth/handler"
+	authService "github.com/kimimarokaguya/lightkid-api/src/internal/auth/service"
+	childHandler "github.com/kimimarokaguya/lightkid-api/src/internal/children/handler"
+	childService "github.com/kimimarokaguya/lightkid-api/src/internal/children/service"
+	dashboardHandler "github.com/kimimarokaguya/lightkid-api/src/internal/dashboard/handler"
+	dashboardService "github.com/kimimarokaguya/lightkid-api/src/internal/dashboard/service"
+	growthHandler "github.com/kimimarokaguya/lightkid-api/src/internal/growth/handler"
+	growthService "github.com/kimimarokaguya/lightkid-api/src/internal/growth/service"
+	milestoneHandler "github.com/kimimarokaguya/lightkid-api/src/internal/milestone/handler"
+	milestoneService "github.com/kimimarokaguya/lightkid-api/src/internal/milestone/service"
+	reportHandler "github.com/kimimarokaguya/lightkid-api/src/internal/report/handler"
+	reportService "github.com/kimimarokaguya/lightkid-api/src/internal/report/service"
+	sleepHandler "github.com/kimimarokaguya/lightkid-api/src/internal/sleep/handler"
+	sleepService "github.com/kimimarokaguya/lightkid-api/src/internal/sleep/service"
+	"github.com/kimimarokaguya/lightkid-api/src/internal/version"
+	"github.com/kimimarokaguya/lightkid-api/src/pkg/middleware"
 )
 
 func SetupRoutes(app *fiber.App) {
@@ -43,6 +44,9 @@ func SetupRoutes(app *fiber.App) {
 	sleepH := sleepHandler.NewSleepHandler(sleepSvc)
 
 	api := app.Group("/api")
+
+	// Version endpoint (no auth required)
+	api.Get("/version", version.Handler)
 
 	// Auth
 	auth := api.Group("/auth")

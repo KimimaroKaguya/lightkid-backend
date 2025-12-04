@@ -3,15 +3,19 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      target: dev
+    volumes:
+      - .:/app
+      - /app/tmp
     container_name: lightkid-api
     restart: unless-stopped
     environment:
-      DB_HOST: ${DB_HOST:-host.docker.internal}
-      DB_PORT: ${DB_PORT:-5432}
-      DB_USER: ${DB_USER:-lightkid}
-      DB_PASSWORD: ${DB_PASSWORD:-lightkid123}
-      DB_NAME: ${DB_NAME:-lightkid}
-      JWT_SECRET: ${JWT_SECRET:-lightkid-secret-key-2024}
+      DB_HOST: host.docker.internal
+      DB_PORT: "5433"
+      DB_USER: lightkid
+      DB_PASSWORD: lightkid123
+      DB_NAME: lightkid
+      JWT_SECRET: lightkid-secret-key-2025
     ports:
       - "8080:3000"
     extra_hosts:

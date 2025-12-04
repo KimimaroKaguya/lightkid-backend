@@ -33,3 +33,7 @@ server
 Dockerfile
 docker-compose*.yml
 .dockerignore
+
+# Air (hot-reload)
+tmp
+.air.toml

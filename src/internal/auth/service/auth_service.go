@@ -5,9 +5,9 @@ import (
 	"time"
 
 	"github.com/golang-jwt/jwt/v5"
-	"github.com/suthep/lightkid-api/src/entity"
-	"github.com/suthep/lightkid-api/src/infra/postgres"
-	"github.com/suthep/lightkid-api/src/usecase"
+	"github.com/kimimarokaguya/lightkid-api/src/entity"
+	"github.com/kimimarokaguya/lightkid-api/src/infra/postgres"
+	"github.com/kimimarokaguya/lightkid-api/src/usecase"
 	"golang.org/x/crypto/bcrypt"
 )
 

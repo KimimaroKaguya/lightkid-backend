@@ -34,9 +34,17 @@ tasks:
       - docker compose -f {{.API_COMPOSE}} up -d
 
   api:build:
-    desc: Build and start API service
+    desc: Build and start API service with version info
+    vars:
+      VERSION:
+        sh: git describe --tags --always 2>/dev/null || echo "dev"
+      COMMIT:
+        sh: git rev-parse --short HEAD 2>/dev/null || echo "unknown"
+      BUILD_TIME:
+        sh: date -u +"%Y-%m-%dT%H:%M:%SZ"
     cmds:
-      - docker compose -f {{.API_COMPOSE}} up -d --build
+      - docker compose -f {{.API_COMPOSE}} build --build-arg VERSION={{.VERSION}} --build-arg COMMIT={{.COMMIT}} --build-arg BUILD_TIME={{.BUILD_TIME}}
+      - docker compose -f {{.API_COMPOSE}} up -d
 
   api:down:
     desc: Stop API service
@@ -59,6 +67,17 @@ tasks:
       DB_NAME: lightkid
     cmds:
       - go run src/cmd/api/main.go
+
+  api:watch:
+    desc: Run API with hot-reload (Air)
+    env:
+      DB_HOST: localhost
+      DB_PORT: "5433"
+      DB_USER: lightkid
+      DB_PASSWORD: lightkid123
+      DB_NAME: lightkid
+    cmds:
+      - air
 
   # Combined tasks
   up:

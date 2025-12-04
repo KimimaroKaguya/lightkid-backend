@@ -1,7 +1,7 @@
 package service
 
 import (
-	"github.com/suthep/lightkid-api/src/usecase"
+	"github.com/kimimarokaguya/lightkid-api/src/usecase"
 )
 
 type ReportService struct{}

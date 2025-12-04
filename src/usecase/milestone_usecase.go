@@ -1,6 +1,6 @@
 package usecase
 
-import "github.com/suthep/lightkid-api/src/entity"
+import "github.com/kimimarokaguya/lightkid-api/src/entity"
 
 type MilestoneUsecase interface {
 	GetMilestones() ([]entity.Milestone, error)

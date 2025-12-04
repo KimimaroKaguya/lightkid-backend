@@ -1,0 +1,54 @@
+# Air configuration for Go live-reloading
+# https://github.com/air-verse/air
+
+root = "."
+tmp_dir = "tmp"
+
+[build]
+# Command to build the application
+cmd = "go build -o ./tmp/main ./src/cmd/api/main.go"
+# Binary file path
+bin = "./tmp/main"
+# Watch these directories
+include_dir = ["src"]
+# Watch these file extensions
+include_ext = ["go", "tpl", "tmpl", "html"]
+# Exclude directories
+exclude_dir = ["assets", "tmp", "vendor", "migrations", "node_modules"]
+# Exclude files
+exclude_file = []
+# Exclude regex patterns
+exclude_regex = ["_test\\.go"]
+# Exclude unchanged files
+exclude_unchanged = true
+# Follow symlinks
+follow_symlink = true
+# Build delay after file change (milliseconds)
+delay = 500
+# Stop running old binary when build error occurs
+stop_on_error = true
+# Send interrupt signal before killing old binary
+send_interrupt = true
+# Kill delay after sending interrupt signal (seconds)
+kill_delay = 1
+
+[log]
+# Log time
+time = true
+# Log level - main log level
+main_only = false
+
+[color]
+# Colors for different types of logs
+main = "magenta"
+watcher = "cyan"
+build = "yellow"
+runner = "green"
+
+[misc]
+# Delete tmp directory on exit
+clean_on_exit = true
+
+[screen]
+# Keep scroll position
+keep_scroll = true

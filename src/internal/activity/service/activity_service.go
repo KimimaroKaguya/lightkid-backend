@@ -3,9 +3,9 @@ package service
 import (
 	"errors"
 
-	"github.com/suthep/lightkid-api/src/entity"
-	"github.com/suthep/lightkid-api/src/infra/postgres"
-	"github.com/suthep/lightkid-api/src/usecase"
+	"github.com/kimimarokaguya/lightkid-api/src/entity"
+	"github.com/kimimarokaguya/lightkid-api/src/infra/postgres"
+	"github.com/kimimarokaguya/lightkid-api/src/usecase"
 )
 
 type ActivityService struct{}
