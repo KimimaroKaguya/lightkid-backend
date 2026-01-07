@@ -20,6 +20,9 @@ import (
 	sleepService "github.com/kimimarokaguya/lightkid-api/src/internal/sleep/service"
 	"github.com/kimimarokaguya/lightkid-api/src/internal/version"
 	"github.com/kimimarokaguya/lightkid-api/src/pkg/middleware"
+
+	_ "github.com/kimimarokaguya/lightkid-api/docs" // Import swagger docs
+	fiberSwagger "github.com/swaggo/fiber-swagger"
 )
 
 func SetupRoutes(app *fiber.App) {
@@ -47,6 +50,9 @@ func SetupRoutes(app *fiber.App) {
 
 	// Version endpoint (no auth required)
 	api.Get("/version", version.Handler)
+
+	// Swagger Documentation
+	api.Get("/swagger/*", fiberSwagger.Handler) // default
 
 	// Auth
 	auth := api.Group("/auth")

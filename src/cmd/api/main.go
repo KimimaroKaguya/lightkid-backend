@@ -14,6 +14,15 @@ import (
 	"github.com/kimimarokaguya/lightkid-api/src/routers"
 )
 
+// @title LightKid API
+// @version 1.0
+// @description REST API for LightKid application tracking child growth and development.
+// @contact.name API Support
+// @contact.email support@lightkid.com
+// @license.name Apache 2.0
+// @license.url http://www.apache.org/licenses/LICENSE-2.0.html
+// @host localhost:3000
+// @BasePath /api
 func main() {
 	// Load .env file
 	godotenv.Load()
